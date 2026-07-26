@@ -1,1 +1,12 @@
-import * as React from 'react';import { Link as RouterLink, LinkProps } from 'react-router';import { cn } from '@/shared/lib/cn/cn';export const Link: React.FC<LinkProps> = ({    className,    children,    ...props}: LinkProps) => {    return (        <RouterLink className={cn('w-fit', className)} {...props}>            {children}        </RouterLink>    );};
+import * as React from 'react';
+import { cn } from '@/shared/lib/cn';
+
+type LinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement>;
+
+export const Link: React.FC<LinkProps> = ({ className, children, ...props }) => {
+	return (
+		<a className={cn('w-fit', className)} {...props}>
+			{children}
+		</a>
+	);
+};

@@ -1,1 +1,56 @@
-import React from 'react';import {	MdOutlinePhoneIphone,	MdOutlineEmail,	MdOutlineLocationOn,} from 'react-icons/md';import { MapView } from '@/features/map/map';export const Chat = () => {	return (		<section			className={				'flex w-full flex-col items-center justify-center bg-black/10 des:py-32'			}		>			<div				className={					'flex des:w-content flex-col des:flex-row  backdrop-blur-md bg-blue-300/5 shadow-2xl des:rounded-3xl'				}			>				<div					className={						'flex w-full flex-1 flex-col justify-center gap-8 pt-16 des:px-0 px-8'					}				>					<h1						className={							'font-primary text-4xl des:text-5xl font-bold uppercase tracking-wide text-white/80 des:text-center'						}						style={{							textShadow:								'0px 1px 1px rgb(0 0 0 / 0.1), 0px 1px 2px rgb(0 0 0 / 0.1), 0px 2px 4px rgb(0 0 0 / 0.1)',						}}					>						CONTACT US					</h1>					<p						className={							'font-primary text-base des:text-xl font-bold tracking-wide text-white/80 des:px-16'						}						style={{							textShadow:								'0px 1px 1px rgb(0 0 0 / 0.1), 0px 1px 2px rgb(0 0 0 / 0.1), 0px 2px 4px rgb(0 0 0 / 0.1)',						}}					>						Chat to James Walker – Sydney’s trusted marine						refrigeration and air conditioning specialist.					</p>					<div className={'flex flex-col gap-4 des:px-24'}>						<a							href={'tel:+61418260548'}							target="_blank"							rel="noopener noreferrer"							className={								'flex items-center gap-3  font-primary text-sm des:text-lg text-black/70'							}						>							<MdOutlinePhoneIphone								className={'size-6 des:size-7'}							/>							0418 260 548						</a>						<a							href={'mailto:service@smrsyd.com'}							target="_blank"							rel="noopener noreferrer"							className={								'flex items-center gap-3  font-primary text-sm des:text-lg text-black/70'							}						>							<MdOutlineEmail className={'size-6 des:size-7'} />							service@smrsyd.com						</a>						<a							href="https://maps.google.com/?q=10 Winbourne Road Brookvale, NSW 2100"							target="_blank"							rel="noopener noreferrer"							className={								'flex items-center gap-3  font-primary text-sm des:text-lg text-black/70'							}						>							<MdOutlineLocationOn								className={'size-6 des:size-7'}							/>							10 Winbourne Road Brookvale, NSW 2100						</a>					</div>					<div className={'h-full pt-16'}></div>				</div>				<div					className={						'relative aspect-square flex des:h-auto  des:aspect-2/1 w-full flex-1 justify-end des:overflow-hidden des:rounded-e-2xl shadow-2xl'					}				>					<MapView />				</div>			</div>		</section>	);};
+import React from 'react';
+import { MapView } from '@/features/map/map';
+import { ContactLinks } from '@/shared/ui/contact-links';
+import { TEXT_SHADOW_SUBTLE } from '@/shared/lib/constants/styles';
+
+export const Chat = () => {
+	return (
+		<section
+			className={
+				'flex w-full flex-col items-center justify-center bg-black/10 des:py-32'
+			}
+		>
+			<div
+				className={
+					'flex des:w-content flex-col des:flex-row backdrop-blur-md bg-blue-300/5 shadow-2xl des:rounded-3xl'
+				}
+			>
+				<div
+					className={
+						'flex w-full flex-1 flex-col justify-center gap-8 pt-16 des:px-0 px-8'
+					}
+				>
+					<h1
+						className={
+							'font-primary text-4xl des:text-5xl font-bold uppercase tracking-wide text-white/80 des:text-center'
+						}
+						style={{ textShadow: TEXT_SHADOW_SUBTLE }}
+					>
+						CONTACT US
+					</h1>
+					<p
+						className={
+							'font-primary text-base des:text-xl font-bold tracking-wide text-white/80 des:px-16'
+						}
+						style={{ textShadow: TEXT_SHADOW_SUBTLE }}
+					>
+						Chat to James Walker – Sydney's trusted marine refrigeration and
+						air conditioning specialist.
+					</p>
+					<ContactLinks
+						className={'flex flex-col gap-4 des:px-24'}
+						iconClassName={'size-6 des:size-7'}
+						linkClassName={'font-primary text-sm des:text-lg text-black/70'}
+					/>
+				</div>
+				<div
+					className={
+						'relative aspect-square flex des:h-auto des:aspect-2/1 w-full flex-1 justify-end des:overflow-hidden des:rounded-e-2xl shadow-2xl'
+					}
+				>
+					<MapView />
+				</div>
+			</div>
+		</section>
+	);
+};

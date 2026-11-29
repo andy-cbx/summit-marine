@@ -35,6 +35,7 @@ Website for Summit Marine Refrigeration. A Vite 7 + React 18 single-page app wit
 
 - Phone, email and address: `src/shared/lib/config/contact.ts`. Used by `shared/ui/contact-links`, the error screen and the map fallback.
 - Map location: `COORDS` in `src/features/map/map.tsx`. Update it whenever the address changes.
+- Map style: `MAP_STYLE` in the same file. Mapbox styles are private to the account that owns them, so the style and `VITE_MAPBOX_ACCESS_TOKEN` must come from the same Mapbox account.
 - Brand logos: `src/shared/assets/brand-logos/`, rendered (not linked) in `src/pages/authorised-brands.tsx` and `src/pages/service-experience.tsx`.
 - Site logos: `Summit Marine_Logo Master_03-NEG.png` (landing hero) and `_02-NEG.png` (S-triangle dividers in `src/pages/services.tsx`).
 - Page title, description and Open Graph tags: `index.html`.

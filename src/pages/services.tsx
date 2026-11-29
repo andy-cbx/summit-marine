@@ -2,8 +2,26 @@ import * as React from 'react';
 import marinAirCon from '@/shared/assets/Dometic+sailing+boat+inside+.jpg';
 import marineRefrigeration from '@/shared/assets/EOS_Dometic_Day3_2588_Sailboat_Drinks_Final.jpg';
 import marineIceMakers from '@/shared/assets/sm-ice-makers.webp';
+import triangleMark from '@/shared/assets/Summit Marine_Logo Master_02-NEG.png';
 import { ServiceExperience } from '@/pages/service-experience';
 import { ServiceCard } from '@/pages/service-card';
+
+const BrandDivider = () => {
+	return (
+		<div
+			aria-hidden={true}
+			className={'-my-8 flex w-full items-center justify-center gap-6'}
+		>
+			<span className={'h-px w-24 des:w-40 bg-white/40'} />
+			<img
+				src={triangleMark}
+				alt={''}
+				className={'h-9 des:h-11 w-auto select-none opacity-90'}
+			/>
+			<span className={'h-px w-24 des:w-40 bg-white/40'} />
+		</div>
+	);
+};
 
 export const Services = () => {
 	return (
@@ -28,6 +46,7 @@ export const Services = () => {
 					isReverse={false}
 					offerings={['design', 'install', 'service', 'repair']}
 				/>
+				<BrandDivider />
 				<ServiceCard
 					title={'Marine Refrigeration'}
 					para={[
@@ -37,6 +56,7 @@ export const Services = () => {
 					isReverse={true}
 					offerings={['design', 'install', 'service', 'repair']}
 				/>
+				<BrandDivider />
 				<ServiceCard
 					title={'Marine Ice Makers'}
 					para={[

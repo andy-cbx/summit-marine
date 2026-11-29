@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useEffect, useRef } from 'react';
-import logo from '@/shared/assets/Summit Marine_Logo Master_01-NEG.png';
+import logo from '@/shared/assets/Summit Marine_Logo Master_03-NEG.png';
 import heroVideo from '@/shared/assets/video/summit-marine-landing-optimised_4.mp4';
 import { cn } from '@/shared/lib/cn';
 import gsap from 'gsap';
@@ -20,13 +20,16 @@ export const Landing = () => {
 
 	useGSAP(() => {
 		if (videoLoaded) {
-			gsap.from(['#sub-heading-text', '#btn-container'], {
-				opacity: 0,
-				yPercent: 100,
-				filter: 'blur(20px)',
-				duration: 1.5,
-				delay: 1.5,
-			});
+			gsap.from(
+				['#sub-heading-text', '#move-announcement', '#btn-container'],
+				{
+					opacity: 0,
+					yPercent: 100,
+					filter: 'blur(20px)',
+					duration: 1.5,
+					delay: 1.5,
+				},
+			);
 			gsap.from('#logo-img', {
 				opacity: 0.5,
 				filter: 'blur(70px)',
@@ -59,7 +62,9 @@ export const Landing = () => {
 					id={'logo-img'}
 					src={logo}
 					alt={'logo'}
-					className={'w-full des:w-auto max-h-[50vh] des:px-0 px-8'}
+					className={
+						'w-full des:w-auto max-h-[50vh] object-contain des:px-0 px-8'
+					}
 				/>
 				<div className={'flex flex-col items-center justify-center'}>
 					<div
@@ -95,6 +100,15 @@ export const Landing = () => {
 						</button>
 					</div>
 				</div>
+			</div>
+			<div
+				id={'move-announcement'}
+				className={
+					'absolute inset-x-0 bottom-8 mx-auto w-fit max-w-[calc(100%-3rem)] rounded-full border border-white/60 bg-white/10 px-4 py-1.5 text-center font-primary text-sm des:text-lg text-white backdrop-blur-sm'
+				}
+			>
+				We&#39;ve moved! Come find us at the Royal Motor Yacht Club
+				Broken Bay
 			</div>
 		</section>
 	);

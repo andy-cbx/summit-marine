@@ -8,7 +8,8 @@ export const CONTACT = {
 		href: 'mailto:service@smrsyd.com',
 	},
 	address: {
-		display: '10 Winbourne Road Brookvale, NSW 2100',
-		href: 'https://maps.google.com/?q=10 Winbourne Road Brookvale, NSW 2100',
+		display:
+			'Royal Motor Yacht Club Broken Bay, 46 Prince Alfred Parade, Newport NSW 2106',
+		href: 'https://maps.google.com/?q=Royal Motor Yacht Club Broken Bay, 46 Prince Alfred Parade, Newport NSW 2106',
 	},
 } as const;

@@ -33,19 +33,19 @@ export const HeroFiller: React.FC<HeroFillerProps> = ({
 				/>
 				<div
 					className={
-						'absolute top-0 flex h-[50vh] w-full items-center justify-center px-4 des:px-0'
+						'absolute inset-0 flex items-center justify-center px-4 des:px-0'
 					}
 				>
 					{text && (
-						<h1
+						<h2
 							className={cn(
-								'relative text-center font-primary font-bold tracking-wide text-white',
+								'relative text-center font-bold tracking-wide text-white',
 								'text-4xl tab:text-7xl des:text-7xl',
 							)}
 							style={{ textShadow: TEXT_SHADOW_SUBTLE }}
 						>
 							{text}
-						</h1>
+						</h2>
 					)}
 				</div>
 			</div>

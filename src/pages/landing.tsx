@@ -2,6 +2,7 @@ import * as React from 'react';
 import { useEffect, useRef } from 'react';
 import logo from '@/shared/assets/Summit Marine_Logo Master_03-NEG.png';
 import heroVideo from '@/shared/assets/video/summit-marine-landing-optimised_4.mp4';
+import heroPoster from '@/shared/assets/video/hero-poster.jpg';
 import { cn } from '@/shared/lib/cn';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
@@ -14,8 +15,12 @@ export const Landing = () => {
 	const { openModal } = useModalContext();
 	const { scrollTo } = useScrollContext();
 
+	// The video can finish loading before React attaches onLoadedData
+	// (cached file, or after hydration), so check its state on mount too.
 	useEffect(() => {
-		videoRef.current?.play().catch(() => {});
+		if (videoRef.current && videoRef.current.readyState >= 2) {
+			setVideoLoaded(true);
+		}
 	}, []);
 
 	useGSAP(() => {
@@ -41,11 +46,14 @@ export const Landing = () => {
 
 	return (
 		<section
-			className={'relative flex h-dvh w-dvw justify-center overflow-hidden'}
+			className={
+				'relative flex h-dvh w-full justify-center overflow-hidden'
+			}
 		>
 			<video
 				ref={videoRef}
 				src={heroVideo}
+				poster={heroPoster}
 				autoPlay
 				controls={false}
 				muted
@@ -58,31 +66,34 @@ export const Landing = () => {
 					'absolute inset-0 flex h-full des:w-content flex-col items-center justify-center tab:pb-8 mx-auto'
 				}
 			>
-				<img
-					id={'logo-img'}
-					src={logo}
-					alt={'logo'}
-					className={
-						'w-full des:w-auto max-h-[58vh] object-contain des:px-0 px-4'
-					}
-				/>
+				<h1 className={'flex w-full justify-center'}>
+					<img
+						id={'logo-img'}
+						src={logo}
+						alt={'Summit Marine Refrigeration'}
+						className={
+							'w-full des:w-auto max-h-[58vh] object-contain des:px-0 px-4'
+						}
+					/>
+				</h1>
 				<div className={'flex flex-col items-center justify-center'}>
 					<div
 						id={'sub-heading-text'}
-						className={cn(
-							'text-center font-primary des:text-4xl tracking-normal text-white',
-							'',
-						)}
+						className={
+							'text-center des:text-4xl tracking-normal text-white'
+						}
 					>
 						Servicing Sydney for over 30 years
 					</div>
 					<div
 						id={'btn-container'}
-						className={'flex flex-row items-center justify-center gap-4 pt-8'}
+						className={
+							'flex flex-row items-center justify-center gap-4 pt-8'
+						}
 					>
 						<button
 							className={cn(
-								'des:w-56 w-40 text-sm rounded-2xl border-2 border-white py-3 font-primary des:text-xl text-white transition-all duration-500',
+								'des:w-56 w-40 text-sm rounded-2xl border-2 border-white py-3 des:text-xl text-white transition-all duration-500',
 								'hover:bg-white hover:text-[#a8a6a1]',
 							)}
 							onClick={() => scrollTo('services')}
@@ -91,7 +102,7 @@ export const Landing = () => {
 						</button>
 						<button
 							className={cn(
-								'des:w-56 w-40 rounded-2xl bg-[#a8a6a1] py-3 font-primary text-sm des:text-xl text-white transition-all duration-500 border-2 border-white',
+								'des:w-56 w-40 rounded-2xl bg-[#a8a6a1] py-3 text-sm des:text-xl text-white transition-all duration-500 border-2 border-white',
 								'hover:bg-white hover:text-[#a8a6a1]',
 							)}
 							onClick={() => openModal()}
@@ -104,7 +115,7 @@ export const Landing = () => {
 			<div
 				id={'move-announcement'}
 				className={
-					'absolute inset-x-0 bottom-8 mx-auto w-fit max-w-[calc(100%-3rem)] rounded-full border border-white/60 bg-white/10 px-4 py-1.5 text-center font-primary text-sm des:text-lg text-white backdrop-blur-sm'
+					'absolute inset-x-0 bottom-8 mx-auto w-fit max-w-[calc(100%-3rem)] rounded-full border border-white/60 bg-white/10 px-4 py-1.5 text-center text-sm des:text-lg text-white backdrop-blur-sm'
 				}
 			>
 				We&#39;ve moved! Come find us at the Royal Motor Yacht Club

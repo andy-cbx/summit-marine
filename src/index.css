@@ -1,57 +1,54 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@tailwind utilities;
+@import 'tailwindcss';
+@import 'tw-animate-css';
 
 @theme {
-    /* Custom breakpoints — use as Tailwind prefixes: mob: tab: des: deslg: desxl:
+	/* Custom breakpoints — use as Tailwind prefixes: mob: tab: des: deslg: desxl:
        mob   = mobile       0px+
        tab   = tablet       768px+
        des   = desktop      1280px+
        deslg = desktop lg   1440px+
        desxl = desktop xl   1920px+ */
-    --breakpoint-mob: 0px;
-    --breakpoint-tab: 768px;
-    --breakpoint-des: 1280px;
-    --breakpoint-deslg: 1440px;
-    --breakpoint-desxl: 1920px;
+	--breakpoint-mob: 0px;
+	--breakpoint-tab: 768px;
+	--breakpoint-des: 1280px;
+	--breakpoint-deslg: 1440px;
+	--breakpoint-desxl: 1920px;
 
-    --spacing-content: 1400px;
+	--spacing-content: 1400px;
 
-    --color-primary-grey: #a6a8a1;
-    --color-primary-blue: #80c4cf;
+	--color-primary-grey: #a6a8a1;
+	--color-primary-blue: #80c4cf;
 }
 
 html {
-    font-size: 16px;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
-    box-sizing: border-box;
-    background-color: #fff;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    max-width: 100%;
+	font-size: 16px;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	overflow-x: hidden;
+	box-sizing: border-box;
+	background-color: #fff;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	max-width: 100%;
 }
 
-*::-webkit-scrollbar {
-    display: none;
+/* Hide the page scrollbar only (ScrollSmoother drives the page scroll). */
+html {
+	scrollbar-width: none;
 }
 
-* {
-    -webkit-touch-callout: none;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+	display: none;
 }
 
 body {
-    margin: 0;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    width: 100%;
-    height: 100%;
-    padding: 0;
-    overflow-anchor: auto;
+	margin: 0;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	overflow-anchor: auto;
 }

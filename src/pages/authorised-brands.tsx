@@ -1,5 +1,5 @@
 import React from 'react';
-import cruiseair from '@/shared/assets/brand-logos/Cruisair_logo.jpg';
+import cruisair from '@/shared/assets/brand-logos/Cruisair_logo.jpg';
 import dometic from '@/shared/assets/brand-logos/dometic.svg';
 import indel from '@/shared/assets/brand-logos/indel-webasto.png';
 import flowMarine from '@/shared/assets/brand-logos/Low-Marine-Systems_Metallic-Logo-2.jpg';
@@ -9,28 +9,17 @@ import { TEXT_SHADOW_SUBTLE } from '@/shared/lib/constants/styles';
 import type { Brand } from '@/shared/types/brand';
 
 const BRANDS: Brand[] = [
-	{ alt: 'dometic', img: dometic, href: 'https://lctransit.com' },
-	{ alt: 'indel', img: indel, href: 'https://elceswim.com/' },
-	{ alt: 'cruiseair', img: cruiseair, href: 'https://www.hake.house/' },
-	{ alt: 'flowMarine', img: flowMarine, href: 'https://averagejoescoffee.com.au' },
+	{ alt: 'Dometic', img: dometic },
+	{ alt: 'Indel Webasto Marine', img: indel },
+	{ alt: 'Cruisair', img: cruisair },
+	{ alt: 'Flow Marine Systems', img: flowMarine },
 ];
 
-const BrandItem: React.FC<Brand> = ({ img, alt, href }) => {
+const BrandItem: React.FC<Brand> = ({ img, alt }) => {
 	return (
-		<a
-			href={href}
-			target="_blank"
-			rel="noopener noreferrer"
-			className={'w-40 des:w-64 object-contain'}
-		>
-			<img
-				src={img}
-				alt={alt}
-				className={
-					'w-fit object-contain opacity-100 transition-opacity duration-300 hover:opacity-30'
-				}
-			/>
-		</a>
+		<div className={'w-40 des:w-64'}>
+			<img src={img} alt={alt} className={'w-fit object-contain'} />
+		</div>
 	);
 };
 
@@ -41,7 +30,7 @@ export const AuthorisedBrands = () => {
 				<span className={'flex flex-row items-center gap-4'}>
 					<h2
 						className={
-							'font-primary des:text-2xl font-bold uppercase tracking-wide text-white/75'
+							'des:text-2xl font-bold uppercase tracking-wide text-white/75'
 						}
 						style={{ textShadow: TEXT_SHADOW_SUBTLE }}
 					>
@@ -54,9 +43,15 @@ export const AuthorisedBrands = () => {
 				</span>
 			</div>
 			<div
-				className={'relative z-10 flex w-full flex-col gap-8 des:gap-16'}
+				className={
+					'relative z-10 flex w-full flex-col gap-8 des:gap-16'
+				}
 			>
-				<InfiniteScrollLoop speed={20} objList={BRANDS} ItemEl={BrandItem} />
+				<InfiniteScrollLoop
+					speed={20}
+					objList={BRANDS}
+					ItemEl={BrandItem}
+				/>
 			</div>
 		</section>
 	);

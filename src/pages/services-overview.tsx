@@ -5,6 +5,12 @@ import { FaFan, FaRegSnowflake } from 'react-icons/fa';
 import { cn } from '@/shared/lib/cn';
 import { useModalContext } from '@/widgets/modal/context.modal';
 import { TEXT_SHADOW_SUBTLE } from '@/shared/lib/constants/styles';
+import { CONTACT } from '@/shared/lib/config/contact';
+
+const CALL_BUTTON_CLASSES = cn(
+	'w-64 rounded-2xl border-2 border-white py-3 text-base text-white transition-all duration-500',
+	'hover:bg-white hover:text-[#a8a6a1]',
+);
 
 type Service = {
 	icon: React.ReactNode;
@@ -34,7 +40,7 @@ const ServiceIconRow: React.FC<ServiceIconRowProps> = ({ services }) => {
 	return (
 		<ul
 			className={
-				'flex flex-row justify-center gap-0 font-primary text-base text-black/70 w-4/5 mx-auto'
+				'flex flex-row justify-center gap-0 text-base text-black/70 w-4/5 mx-auto'
 			}
 		>
 			{services.map((service) => (
@@ -83,45 +89,57 @@ export const ServicesOverview = () => {
 								'flex w-full flex-1 flex-col gap-8 px-8 des:px-0 pt-8 des:pt-0'
 							}
 						>
-							<h1
+							<h2
 								className={cn(
-									'font-primary font-bold uppercase tracking-wide text-white/75 text-center',
+									'font-bold uppercase tracking-wide text-white/75 text-center',
 									'text-3xl tab:text-4xl',
 								)}
 								style={{ textShadow: TEXT_SHADOW_SUBTLE }}
 							>
 								We Make Boats Even Cooler
-							</h1>
+							</h2>
 							<p
 								className={
-									'text-justify font-primary text-base text-black/70'
+									'text-justify text-base text-black/70'
 								}
 							>
-								Based on Sydney&#39;s Northern Beaches, Summit Marine
-								Refrigeration specialises in marine refrigeration and air
-								conditioning services. We proudly serve Sydney Harbour,
-								Pittwater, and the surrounding areas. Committed to
-								high-quality workmanship and exceptional service, we ensure
-								that every vessel we work on operates at peak performance.
+								Based on Sydney&#39;s Northern Beaches, Summit
+								Marine Refrigeration specialises in marine
+								refrigeration and air conditioning services. We
+								proudly serve Sydney Harbour, Pittwater, and the
+								surrounding areas. Committed to high-quality
+								workmanship and exceptional service, we ensure
+								that every vessel we work on operates at peak
+								performance.
 							</p>
 							<div className={'flex flex-col gap-6 items-center'}>
-								<h1
+								<h3
 									className={
-										'font-primary text-xl font-bold text-white/75 text-center'
+										'text-xl font-bold text-white/75 text-center'
 									}
 									style={{ textShadow: TEXT_SHADOW_SUBTLE }}
 								>
 									Our Marine Services
-								</h1>
+								</h3>
 								{services.map((line, idx) => (
 									<ServiceIconRow key={idx} services={line} />
 								))}
 							</div>
 							<div className={'w-full flex justify-center pt-12'}>
+								{/* Phones dial straight away; larger screens open the contact modal. */}
+								<a
+									href={CONTACT.phone.href}
+									className={cn(
+										CALL_BUTTON_CLASSES,
+										'text-center tab:hidden',
+									)}
+								>
+									Call us today!
+								</a>
 								<button
 									className={cn(
-										'w-64 rounded-2xl border-2 border-white py-3 font-primary text-base text-white transition-all duration-500',
-										'hover:bg-white hover:text-[#a8a6a1]',
+										CALL_BUTTON_CLASSES,
+										'hidden tab:block',
 									)}
 									onClick={() => openModal()}
 								>

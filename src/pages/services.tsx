@@ -1,5 +1,5 @@
 import * as React from 'react';
-import marinAirCon from '@/shared/assets/Dometic+sailing+boat+inside+.jpg';
+import marineAirCon from '@/shared/assets/Dometic+sailing+boat+inside+.jpg';
 import marineRefrigeration from '@/shared/assets/EOS_Dometic_Day3_2588_Sailboat_Drinks_Final.jpg';
 import marineIceMakers from '@/shared/assets/sm-ice-makers.webp';
 import triangleMark from '@/shared/assets/Summit Marine_Logo Master_02-NEG.png';
@@ -42,7 +42,7 @@ export const Services = () => {
 						'Summit Marine Refrigeration provides specialist marine air conditioning solutions for vessels of all sizes. We design, install, and service self-contained (240V AC, 12V, 24V & 48V DC), split, and chilled water air conditioning systems to suit your vessel and operating conditions.',
 						'We are experienced service agents for Dometic, Flow Marine Systems, and Webasto, ensuring manufacturer-approved servicing and reliable long-term performance.',
 					]}
-					img={marinAirCon}
+					img={marineAirCon}
 					isReverse={false}
 					offerings={['design', 'install', 'service', 'repair']}
 				/>
@@ -60,7 +60,7 @@ export const Services = () => {
 				<ServiceCard
 					title={'Marine Ice Makers'}
 					para={[
-						"When you're out on the stunning Sydney Harbour, nothing beats a frosty beverage. Enjoy a steady supply of ice with our marine ice maker services. We supply, install, service, and repair ice makers from leading brands including U-Line, Vitrifrigo, and Hoshizaki, helping you make the most of your time on the water",
+						"When you're out on the stunning Sydney Harbour, nothing beats a frosty beverage. Enjoy a steady supply of ice with our marine ice maker services. We supply, install, service, and repair ice makers from leading brands including U-Line, Vitrifrigo, and Hoshizaki, helping you make the most of your time on the water.",
 					]}
 					img={marineIceMakers}
 					isReverse={false}

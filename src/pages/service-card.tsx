@@ -36,7 +36,9 @@ const OFFERING_CONFIG: Record<
 		label: 'Servicing',
 	},
 	repair: {
-		icon: <MdOutlineMedicalServices className={'size-6 text-blue-950/80'} />,
+		icon: (
+			<MdOutlineMedicalServices className={'size-6 text-blue-950/80'} />
+		),
 		label: 'Repairs',
 	},
 };
@@ -79,17 +81,17 @@ export const ServiceCard = ({
 					isReverse && 'order-1',
 				)}
 			>
-				<h1
+				<h3
 					className={
-						'font-primary text-3xl font-bold uppercase tracking-wide text-white/75 text-center'
+						'text-3xl font-bold uppercase tracking-wide text-white/75 text-center'
 					}
 					style={{ textShadow: TEXT_SHADOW_SUBTLE }}
 				>
 					{title}
-				</h1>
+				</h3>
 				<p
 					className={
-						'text-justify font-primary text-base text-black/70 gap-6 flex flex-col'
+						'text-justify text-base text-black/70 gap-6 flex flex-col'
 					}
 				>
 					{para.map((p, i) => (
@@ -98,26 +100,31 @@ export const ServiceCard = ({
 				</p>
 				<ul
 					className={
-						'flex w-full flex-col gap-2 px-8 py-4 font-primary text-base text-black/70'
+						'flex w-full flex-col gap-2 px-8 py-4 text-base text-black/70'
 					}
 				>
 					{offerings.map((offering) => {
 						const { icon, label } = OFFERING_CONFIG[offering];
 						return (
-							<li key={offering} className={'flex flex-row items-center gap-4'}>
+							<li
+								key={offering}
+								className={'flex flex-row items-center gap-4'}
+							>
 								<span
-									className={'rounded-[50%] border border-blue-950 p-1.5'}
+									className={
+										'rounded-[50%] border border-blue-950 p-1.5'
+									}
 								>
 									{icon}
 								</span>
-								<p className={'font-primary'}>{label}</p>
+								<p>{label}</p>
 							</li>
 						);
 					})}
 				</ul>
 				<button
 					className={cn(
-						'mt-2 w-40 rounded-2xl border border-white py-2 font-primary text-base text-white transition-all duration-500 hover:cursor-pointer',
+						'mt-2 w-40 rounded-2xl border border-white py-2 text-base text-white transition-all duration-500 hover:cursor-pointer',
 						'hover:bg-white hover:text-blue-950/60',
 					)}
 					onClick={() => openModal()}

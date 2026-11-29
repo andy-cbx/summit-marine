@@ -20,27 +20,27 @@ export const Chat = () => {
 						'flex w-full flex-1 flex-col justify-center gap-8 py-12 des:py-16 des:px-0 px-8'
 					}
 				>
-					<h1
+					<h2
 						className={
-							'font-primary text-4xl des:text-5xl font-bold uppercase tracking-wide text-white/80 des:text-center'
+							'text-4xl des:text-5xl font-bold uppercase tracking-wide text-white/80 des:text-center'
 						}
 						style={{ textShadow: TEXT_SHADOW_SUBTLE }}
 					>
 						CONTACT US
-					</h1>
+					</h2>
 					<p
 						className={
-							'font-primary text-base des:text-xl font-bold tracking-wide text-white/80 des:px-16'
+							'text-base des:text-xl font-bold tracking-wide text-white/80 des:px-16'
 						}
 						style={{ textShadow: TEXT_SHADOW_SUBTLE }}
 					>
-						Chat to James Walker – Sydney's trusted marine refrigeration and
-						air conditioning specialist.
+						Chat to James Walker, Sydney&#39;s trusted marine
+						refrigeration and air conditioning specialist.
 					</p>
 					<ContactLinks
 						className={'flex flex-col gap-4 des:px-24'}
 						iconClassName={'size-6 des:size-7'}
-						linkClassName={'font-primary text-sm des:text-lg text-black/70'}
+						linkClassName={'text-sm des:text-lg text-black/70'}
 					/>
 				</div>
 				<div

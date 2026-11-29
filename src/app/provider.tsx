@@ -1,7 +1,6 @@
 import * as React from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { MainErrorFallback } from '@/shared/ui/errors/main';
-import { Spinner } from '@/shared/ui/spinner';
 
 type AppProviderProps = {
 	children: React.ReactNode;
@@ -9,16 +8,8 @@ type AppProviderProps = {
 
 export const AppProvider = ({ children }: AppProviderProps) => {
 	return (
-		<React.Suspense
-			fallback={
-				<div className="flex h-screen w-screen items-center justify-center">
-					<Spinner size="xl" />
-				</div>
-			}
-		>
-			<ErrorBoundary FallbackComponent={MainErrorFallback}>
-				{children}
-			</ErrorBoundary>
-		</React.Suspense>
+		<ErrorBoundary FallbackComponent={MainErrorFallback}>
+			{children}
+		</ErrorBoundary>
 	);
 };

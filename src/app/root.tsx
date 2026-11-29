@@ -1,7 +1,7 @@
 import React from 'react';
 import { ScrollContainer } from '@/widgets/layout/scroll-container';
 import HomeRoute from '@/routes';
-import bgHero from '@/shared/assets/bg-fixed.png';
+import bgHero from '@/shared/assets/bg-fixed.webp';
 import { ContactModal } from '@/widgets/modal/contact.modal';
 import { useModalContext } from '@/widgets/modal/context.modal';
 import { useAppEntranceAnimation } from '@/app/hooks/use-app-entrance-animation';

@@ -19,17 +19,21 @@ export const useAppEntranceAnimation = () => {
 		if (!el) return;
 
 		gsap.killTweensOf(el);
-		gsap.fromTo(
-			el,
-			{ autoAlpha: 0, y: 20 },
-			{
-				autoAlpha: 1,
-				y: 0,
-				duration: 2,
-				ease: 'power2.inOut',
-				delay: 0.5,
-			},
-		);
+		const prefersReducedMotion = window.matchMedia(
+			'(prefers-reduced-motion: reduce)',
+		).matches;
+		if (!prefersReducedMotion) {
+			gsap.fromTo(
+				el,
+				{ autoAlpha: 0, y: 20 },
+				{
+					autoAlpha: 1,
+					y: 0,
+					duration: 0.6,
+					ease: 'power2.out',
+				},
+			);
+		}
 
 		ScrollTrigger.refresh();
 	});

@@ -4,7 +4,7 @@ import { CONTACT } from '@/shared/lib/config/contact';
 
 // Royal Motor Yacht Club Broken Bay, Newport
 const COORDS: LngLatLike = [151.30263577837897, -33.650944980122986];
-const MAP_STYLE = 'mapbox://styles/replika/cm17bfr56055t01pq29ntef7l';
+const MAP_STYLE = 'mapbox://styles/andy-cbx/cmx1ezksx00mr01rh6k6f1e65';
 const ACCESS_TOKEN = import.meta.env.VITE_MAPBOX_ACCESS_TOKEN as
 	| string
 	| undefined;

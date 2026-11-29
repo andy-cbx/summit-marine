@@ -63,7 +63,7 @@ export const Landing = () => {
 					src={logo}
 					alt={'logo'}
 					className={
-						'w-full des:w-auto max-h-[50vh] object-contain des:px-0 px-8'
+						'w-full des:w-auto max-h-[58vh] object-contain des:px-0 px-4'
 					}
 				/>
 				<div className={'flex flex-col items-center justify-center'}>

@@ -44,7 +44,9 @@ export const ContactLinks = ({
 				rel="noopener noreferrer"
 				className={cn('flex items-center gap-3', linkClassName)}
 			>
-				<MdOutlineLocationOn className={iconClassName} />
+				<MdOutlineLocationOn
+					className={cn('shrink-0', iconClassName)}
+				/>
 				{CONTACT.address.display}
 			</a>
 		</div>

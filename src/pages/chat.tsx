@@ -17,7 +17,7 @@ export const Chat = () => {
 			>
 				<div
 					className={
-						'flex w-full flex-1 flex-col justify-center gap-8 pt-16 des:px-0 px-8'
+						'flex w-full flex-1 flex-col justify-center gap-8 py-12 des:py-16 des:px-0 px-8'
 					}
 				>
 					<h1

@@ -127,12 +127,7 @@ export default [
 			// ---------------------------------------------------------------
 			// Prettier Integration
 			// ---------------------------------------------------------------
-			// endOfLine 'auto': ignore line endings here (see .prettierrc.json).
-			'prettier/prettier': [
-				'warn',
-				{ endOfLine: 'auto' },
-				{ usePrettierrc: true },
-			],
+			'prettier/prettier': ['warn', {}, { usePrettierrc: true }],
 
 			// ---------------------------------------------------------------
 			// Naming conventions

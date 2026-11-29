@@ -42,6 +42,6 @@ Website for Summit Marine Refrigeration. A Vite 7 + React 18 single-page app wit
 ## Conventions
 
 - TypeScript: `tsconfig.json` references `tsconfig.app.json` (`src/`) and `tsconfig.node.json` (`vite.config.ts`).
-- Prettier: tabs (width 4), single quotes, trailing commas, print width 80, `endOfLine: "cr"`. The repo's files use CRLF/LF, so run Prettier as `npx prettier --end-of-line auto --write <files>` to avoid rewriting every line ending. ESLint's Prettier rule already uses `endOfLine: 'auto'`. Check `git diff --ignore-cr-at-eol` before committing.
+- Prettier: tabs (width 4), single quotes, trailing commas, print width 80, `endOfLine: "auto"` (keeps each file's existing line endings). Check `git diff --ignore-cr-at-eol` before committing.
 - One `h1` (the hero logo). Section titles are `h2`, card titles `h3`.
 - No em dashes in site copy.

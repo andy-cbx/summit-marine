@@ -2,7 +2,7 @@ import riviera from '@/shared/assets/brand-logos/riv.jpg';
 import princess from '@/shared/assets/brand-logos/princess.png';
 import sunseeker from '@/shared/assets/brand-logos/sunseeker-logo.png';
 import beneteau from '@/shared/assets/brand-logos/beneteau-vector-logo.png';
-import caribbean from '@/shared/assets/brand-logos/carribbean.jpeg';
+import caribbean from '@/shared/assets/brand-logos/caribbean.svg';
 import maritimo from '@/shared/assets/brand-logos/maritimo.png';
 import gradyWhite from '@/shared/assets/brand-logos/gradywhite.jpg';
 import viking from '@/shared/assets/brand-logos/viking-yachts-logo.jpg';
@@ -12,25 +12,27 @@ import { InfiniteScrollLoop } from '@/features/infinite-scroll';
 import React from 'react';
 import { TEXT_SHADOW_SUBTLE } from '@/shared/lib/constants/styles';
 import type { Brand } from '@/shared/types/brand';
+import { cn } from '@/shared/lib/cn';
 
 const BRANDS: Brand[] = [
 	{ alt: 'Riviera', img: riviera },
 	{ alt: 'Princess', img: princess },
 	{ alt: 'Sunseeker', img: sunseeker },
 	{ alt: 'Beneteau', img: beneteau },
-	{ alt: 'Caribbean', img: caribbean },
-	{ alt: 'Maritimo', img: maritimo },
+	{ alt: 'Caribbean', img: caribbean, cardClassName: 'bg-[#001541] px-4' },
+	{ alt: 'Maritimo', img: maritimo, cardClassName: 'px-5 des:px-7' },
 	{ alt: 'Grady-White', img: gradyWhite },
 	{ alt: 'Viking', img: viking },
 	{ alt: 'Hanse', img: hanse },
 ];
 
-const BrandItem: React.FC<Brand> = ({ img, alt }) => {
+const BrandItem: React.FC<Brand> = ({ img, alt, cardClassName }) => {
 	return (
 		<div
-			className={
-				'w-40 des:w-64 object-contain flex items-center justify-center bg-white px-2 rounded-2xl'
-			}
+			className={cn(
+				'w-40 des:w-64 object-contain flex items-center justify-center bg-white px-2 rounded-2xl',
+				cardClassName,
+			)}
 		>
 			<img
 				src={img}

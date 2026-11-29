@@ -1,5 +1,6 @@
 import React from 'react';
 import { ScrollContainer } from '@/widgets/layout/scroll-container';
+import { Footer } from '@/widgets/layout/footer';
 import HomeRoute from '@/routes';
 import bgHero from '@/shared/assets/bg-fixed.webp';
 import { ContactModal } from '@/widgets/modal/contact.modal';
@@ -28,6 +29,7 @@ const AppRoot = () => {
 			<ScrollContainer>
 				<div ref={pageRef}>
 					<HomeRoute />
+					<Footer />
 				</div>
 			</ScrollContainer>
 		</div>

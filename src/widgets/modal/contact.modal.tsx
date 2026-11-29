@@ -71,13 +71,13 @@ export const ContactModal: React.FC<ModalProps> = ({
 				</div>
 				<div
 					className={
-						'flex flex-col justify-center gap-8 pt-14 pb-14 tab:pb-16 tab:px-0 px-4'
+						'flex flex-col justify-center gap-8 pt-14 pb-14 tab:pb-16 px-6 tab:px-16'
 					}
 				>
 					<h2
 						id={'contact-modal-title'}
 						className={
-							'text-4xl tab:text-5xl font-bold uppercase tracking-wide text-white/80 tab:text-center'
+							'text-4xl tab:text-5xl font-bold uppercase tracking-wide text-white/80'
 						}
 						style={{ textShadow: TEXT_SHADOW_SUBTLE }}
 					>
@@ -85,7 +85,7 @@ export const ContactModal: React.FC<ModalProps> = ({
 					</h2>
 					<p
 						className={
-							'text-base tab:text-xl font-bold tracking-wide text-white/80 tab:px-16'
+							'text-base tab:text-xl font-bold tracking-wide text-white/80'
 						}
 						style={{ textShadow: TEXT_SHADOW_SUBTLE }}
 					>
@@ -95,7 +95,7 @@ export const ContactModal: React.FC<ModalProps> = ({
 					</p>
 					<ContactLinks
 						className={
-							'flex flex-col gap-4 tab:px-24 text-sm tab:text-lg text-black/70'
+							'flex flex-col gap-4 text-sm tab:text-lg text-black/70'
 						}
 						iconClassName={'size-6 tab:size-7'}
 					/>

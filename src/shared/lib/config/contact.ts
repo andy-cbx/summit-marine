@@ -1,3 +1,9 @@
+const ADDRESS_LINES = [
+	'Royal Motor Yacht Club Broken Bay',
+	'46 Prince Alfred Parade',
+	'Newport NSW 2106',
+] as const;
+
 export const CONTACT = {
 	phone: {
 		display: '0418 260 548',
@@ -8,8 +14,8 @@ export const CONTACT = {
 		href: 'mailto:service@smrsyd.com',
 	},
 	address: {
-		display:
-			'Royal Motor Yacht Club Broken Bay, 46 Prince Alfred Parade, Newport NSW 2106',
-		href: 'https://maps.google.com/?q=Royal Motor Yacht Club Broken Bay, 46 Prince Alfred Parade, Newport NSW 2106',
+		display: ADDRESS_LINES.join(', '),
+		lines: ADDRESS_LINES,
+		href: `https://maps.google.com/?q=${ADDRESS_LINES.join(', ')}`,
 	},
 } as const;

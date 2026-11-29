@@ -1,4 +1,5 @@
 import React from 'react';
+import type { IconType } from 'react-icons';
 import {
 	MdOutlineEmail,
 	MdOutlineLocationOn,
@@ -13,6 +14,36 @@ type ContactLinksProps = {
 	linkClassName?: string;
 };
 
+type ContactLinkProps = {
+	href: string;
+	Icon: IconType;
+	iconClassName: string;
+	className?: string;
+	children: React.ReactNode;
+};
+
+// The icon sits in a box one line tall, so it lines up with the first line
+// of text and every icon is spaced the same, however many lines follow.
+const ContactLink = ({
+	href,
+	Icon,
+	iconClassName,
+	className,
+	children,
+}: ContactLinkProps) => (
+	<a
+		href={href}
+		target="_blank"
+		rel="noopener noreferrer"
+		className={cn('flex items-start gap-3', className)}
+	>
+		<span className={'flex h-[1lh] shrink-0 items-center'}>
+			<Icon className={iconClassName} />
+		</span>
+		<span>{children}</span>
+	</a>
+);
+
 export const ContactLinks = ({
 	className,
 	iconClassName = 'size-6',
@@ -20,35 +51,34 @@ export const ContactLinks = ({
 }: ContactLinksProps) => {
 	return (
 		<div className={className}>
-			<a
+			<ContactLink
 				href={CONTACT.phone.href}
-				target="_blank"
-				rel="noopener noreferrer"
-				className={cn('flex items-center gap-3', linkClassName)}
+				Icon={MdOutlinePhoneIphone}
+				iconClassName={iconClassName}
+				className={linkClassName}
 			>
-				<MdOutlinePhoneIphone className={iconClassName} />
 				{CONTACT.phone.display}
-			</a>
-			<a
+			</ContactLink>
+			<ContactLink
 				href={CONTACT.email.href}
-				target="_blank"
-				rel="noopener noreferrer"
-				className={cn('flex items-center gap-3', linkClassName)}
+				Icon={MdOutlineEmail}
+				iconClassName={iconClassName}
+				className={linkClassName}
 			>
-				<MdOutlineEmail className={iconClassName} />
 				{CONTACT.email.display}
-			</a>
-			<a
+			</ContactLink>
+			<ContactLink
 				href={CONTACT.address.href}
-				target="_blank"
-				rel="noopener noreferrer"
-				className={cn('flex items-center gap-3', linkClassName)}
+				Icon={MdOutlineLocationOn}
+				iconClassName={iconClassName}
+				className={linkClassName}
 			>
-				<MdOutlineLocationOn
-					className={cn('shrink-0', iconClassName)}
-				/>
-				{CONTACT.address.display}
-			</a>
+				{CONTACT.address.lines.map((line) => (
+					<span key={line} className={'block'}>
+						{line}
+					</span>
+				))}
+			</ContactLink>
 		</div>
 	);
 };

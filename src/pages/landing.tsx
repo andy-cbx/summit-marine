@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { useEffect, useRef } from 'react';
 import logo from '@/shared/assets/Summit Marine_Logo Master_03-NEG.png';
-import heroVideo from '@/shared/assets/video/summit-marine-landing-optimised_4.mp4';
+import heroVideo from '@/shared/assets/video/hero.mp4';
 import heroPoster from '@/shared/assets/video/hero-poster.jpg';
 import { cn } from '@/shared/lib/cn';
 import gsap from 'gsap';
